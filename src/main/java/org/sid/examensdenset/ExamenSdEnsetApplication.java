@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ExamenSdEnsetApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ExamenSdEnsetApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(ExamenSdEnsetApplication.class, args);
+    }
 
 }

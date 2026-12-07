@@ -1,0 +1,39 @@
+services:
+  # 1. Axon Server (Event Store + Bus Commands / Events / Queries)
+  axon-broker:
+    image: axoniq/axonserver:latest
+    container_name: bank-axon-server
+    ports:
+      - "8024:8024" # Dashboard Web UI
+      - "8124:8124" # gRPC Port
+    environment:
+      - AXONIQ_AXONSERVER_STANDALONE=true
+    volumes:
+      - bank-axon-data:/axonserver/data
+      - bank-axon-events:/axonserver/events
+    networks:
+      - agentic-bank-net
+
+  # 2. Keycloak (Authentification & Autorisation OAuth2 / OIDC)
+  identity-provider:
+    image: quay.io/keycloak/keycloak:24.0.1
+    container_name: bank-keycloak
+    command: start-dev
+    ports:
+      - "8085:8080"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    volumes:
+      - bank-keycloak-data:/opt/keycloak/data
+    networks:
+      - agentic-bank-net
+
+volumes:
+  bank-axon-data:
+  bank-axon-events:
+  bank-keycloak-data:
+
+networks:
+  agentic-bank-net:
+    driver: bridge
